@@ -58,6 +58,8 @@ jobs:
   test:
     needs: tidy
     uses: taiki-e/github-actions/.github/workflows/rust-test.yml@main
+    permissions:
+      security-events: write # for github/codeql-action/*
     with:
       target: x86_64-unknown-linux-gnu,aarch64-apple-darwin,x86_64-pc-windows-msvc,aarch64-unknown-linux-gnu,x86_64-apple-darwin,x86_64-pc-windows-gnu
 
