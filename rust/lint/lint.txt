@@ -164,7 +164,6 @@ Lint checks provided by rustc:
                               refining-impl-trait-reachable  warn     impl trait in impl method signature does not match trait method signature
                                   renamed-and-removed-lints  warn     lints that have been renamed or removed
                                              repeated-reprs  warn     detects repeated representations in `#[repr(..)]` attributes
-                               repr-c-enums-larger-than-int  warn     repr(C) enums with discriminant values that do not fit into a C int
                                     rtsan-nonblocking-async  warn     detects incompatible uses of `#[sanitize(realtime = "nonblocking")]` on async functions
                            self-constructor-from-outer-item  warn     detect unsupported use of `Self` from outer item
              semicolon-in-expressions-from-non-local-macros  warn     trailing semicolon in macro body used as expression
@@ -256,6 +255,7 @@ Lint checks provided by rustc:
                                patterns-in-fns-without-body  deny     patterns in functions without body were erroneously allowed
                       proc-macro-derive-resolution-fallback  deny     detects proc macro derives using inaccessible names from parent modules
                             pub-use-of-private-extern-crate  deny     detect public re-exports of private extern crates
+                               repr-c-enums-larger-than-int  deny     repr(C) enums with discriminant values that do not fit into a C int
                        semicolon-in-expressions-from-macros  deny     trailing semicolon in macro body used as expression
                                          test-unstable-lint  deny     this unstable lint is only for testing
                         text-direction-codepoint-in-comment  deny     invisible directionality-changing codepoints in comment
