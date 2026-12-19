@@ -131,14 +131,16 @@ jobs:
           sudo systemctl stop docker.service || true
           sudo systemctl stop docker.socket || true
           sudo systemctl stop containerd.service || true
-          sudo apt-get -qq -o Dpkg::Use-Pty=0 purge -y 'docker*'
+          sudo apt-get -qq -o Dpkg::Use-Pty=0 purge -y --auto-remove 'docker*'
           sudo rm -rf -- /etc/systemd/system/containerd.service
       # podman (rootless)
       - run: |
           podman info | grep -F 'rootless: true'
       - run: TIDY_DOCKER_PATH=podman ./tools/tidy.sh
       # https://github.com/actions/runner-images/blob/HEAD/images/ubuntu/scripts/build/install-container-tools.sh
-      - run: sudo apt-get -qq -o Dpkg::Use-Pty=0 purge -y podman buildah skopeo
+      - run: |
+          sudo apt-mark manual uidmap
+          sudo apt-get -qq -o Dpkg::Use-Pty=0 purge -y --auto-remove podman buildah skopeo
       # nerdctl (rootless)
       - name: Install nerdctl
         run: |
