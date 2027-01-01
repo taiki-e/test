@@ -83,11 +83,11 @@ jobs:
       - uses: taiki-e/cache-cargo-install-action@v3
         with:
           tool: cargo-careful
-      - run: cd -- "${REPO#*/}" && tools/test.sh -vv
+      - run: CDPATH='' cd -P -- "${REPO#*/}" && tools/test.sh -vv
         env:
           REPO: ${{ matrix.repo }}
         if: matrix.repo == 'taiki-e/atomic-maybe-uninit' || matrix.repo == 'taiki-e/portable-atomic'
-      - run: cd -- "${REPO#*/}" && cargo test --workspace --exclude benchmarks --all-features -- --test-threads=1 && cargo test --workspace --exclude benchmarks --all-features -r -- --test-threads=1
+      - run: CDPATH='' cd -P -- "${REPO#*/}" && cargo test --workspace --exclude benchmarks --all-features -- --test-threads=1 && cargo test --workspace --exclude benchmarks --all-features -r -- --test-threads=1
         env:
           REPO: ${{ matrix.repo }}
         if: matrix.repo == 'crossbeam-rs/crossbeam'
