@@ -103,6 +103,8 @@ jobs:
       TIDY_EXPECTED_TOML_FILE_COUNT: 9
       TIDY_EXPECTED_SHELL_FILE_COUNT: 4
       TIDY_EXPECTED_DOCKER_FILE_COUNT: 2
+      # This job uses the latest image which uses dictionaries may contain different words than tools/tidy.sh's default.
+      REMOVE_UNUSED_WORDS: 1
     strategy:
       fail-fast: false
       matrix:
