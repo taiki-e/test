@@ -125,11 +125,8 @@ jobs:
       # docker (rootless)
       # https://github.com/ScribeMD/rootless-docker/pull/402
       - uses: AJGranowski/rootless-docker-action@23266b5b1fa508009c9ac4be4f8bde450fc3e269 # zizmor: ignore[stale-action-refs]
-        if: (!startsWith(matrix.os, 'ubuntu-26.04'))
       - run: docker info -f '{{println .SecurityOptions}}' | grep -F rootless
-        if: (!startsWith(matrix.os, 'ubuntu-26.04'))
       - run: tools/tidy.sh
-        if: (!startsWith(matrix.os, 'ubuntu-26.04'))
       - run: |
           sudo systemctl stop docker.service || true
           sudo systemctl stop docker.socket || true
