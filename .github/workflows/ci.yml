@@ -72,6 +72,7 @@ jobs:
     steps:
       - uses: taiki-e/checkout-action@v1
       - run: uname -m
+      - run: printf '%s\n' "${RUNNER_ARCH}"
       - run: git clone --depth 1 "https://github.com/${REPO}.git"
         env:
           REPO: ${{ matrix.repo }}
@@ -156,8 +157,8 @@ jobs:
           }
           # https://github.com/containerd/nerdctl/releases
           nerdctl_version=2.2.2
-          case "$(uname -m)" in
-            aarch64 | arm64) nerdctl_arch=arm64 ;;
+          case "${RUNNER_ARCH}" in
+            ARM64) nerdctl_arch=arm64 ;;
             *) nerdctl_arch=amd64 ;;
           esac
           retry curl --proto '=https' --tlsv1.2 -fsSL --retry 10 "https://github.com/containerd/nerdctl/releases/download/v${nerdctl_version}/nerdctl-full-${nerdctl_version}-linux-${nerdctl_arch}.tar.gz" | sudo tar xzf - -C /usr/local
